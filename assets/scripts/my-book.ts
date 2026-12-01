@@ -43,3 +43,16 @@ export class MyBook extends LitElement {
 }
 
 customElements.define("my-book", MyBook);
+
+// .tsx のページから使うときの JSX 用型定義
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      "my-book": {
+        "img-alt"?: string;
+        "img-src"?: string;
+        children?: unknown;
+      };
+    }
+  }
+}

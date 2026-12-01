@@ -84,3 +84,17 @@ export class MyAccount extends LitElement {
 }
 
 customElements.define("my-account", MyAccount);
+
+// .tsx のページから使うときの JSX 用型定義
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      "my-account": {
+        service?: string;
+        href?: string;
+        icon?: string;
+        children?: unknown;
+      };
+    }
+  }
+}
