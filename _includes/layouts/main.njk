@@ -37,9 +37,14 @@ title: "-"
         </ul>
       </nav>
     </header>
-    <main>
+    <main class="{{ "has-toc" if toc }}">
       <h1>{{ title }}</h1>
-      {{ content | safe }}
+      {% if toc %}
+        <nav class="toc" toc="page-content" aria-label="目次"></nav>
+      {% endif %}
+      <div id="page-content">
+        {{ content | safe }}
+      </div>
     </main>
     <footer>
     <p class="footer-info">

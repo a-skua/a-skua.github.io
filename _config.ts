@@ -7,6 +7,7 @@ import jsx from "@lumeland/plugin-jsx";
 import feed from "@lumeland/plugin-feed";
 import esbuild from "@lumeland/plugin-esbuild";
 import extractDate from "@lumeland/plugin-extract-date";
+import toc from "@lumeland/plugin-toc";
 
 // See Supported Languages: https://github.com/highlightjs/highlight.js/blob/main/SUPPORTED_LANGUAGES.md
 import lang_javascript from "highlight.js/lib/languages/javascript";
@@ -44,6 +45,25 @@ site.use(feed({
     lang: "=language",
   },
 }));
+// 見出しにidを振り，[toc]属性を持つ要素に目次を生成する
+site.use(toc({
+  anchor: false,
+  // デフォルトのslugifierは日本語を除去してしまうため，文字と数字を残す
+  slugify: (text: string) =>
+    text
+      .trim()
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, "-")
+      .replace(/^-+|-+$/g, ""),
+}));
+// 見出し一覧で省略された見出しの全文をホバーで確認できるようにする
+site.process([".html"], (pages) => {
+  for (const { document } of pages) {
+    for (const a of document.querySelectorAll(".toc a")) {
+      a.setAttribute("title", a.textContent?.trim() ?? "");
+    }
+  }
+});
 site.use(minifyHTML());
 
 site.ignore("README.md");

@@ -15,6 +15,7 @@
     "@lumeland/plugin-minify-html": "1.0.0",
     "@lumeland/plugin-nunjucks": "1.0.0",
     "@lumeland/plugin-sass": "1.0.1",
+    "@lumeland/plugin-toc": "1.0.0",
     "highlight.js": "11.12.0",
     "lit": "3.3.3"
   }

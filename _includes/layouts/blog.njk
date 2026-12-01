@@ -1,5 +1,6 @@
 ---
 layout: layouts/main.njk
+toc: true
 ---
 
 <p class="date">{{ date.toLocaleDateString() }}</p>
@@ -19,13 +20,13 @@ layout: layouts/main.njk
       {% set previous = search.previousPage(url, "blog", "date=desc") %}
       &lt;
       {% if previous %}
-        <a href="{{ previous.url }}">{{ previous.title }}</a>
+        <a href="{{ previous.url }}" title="{{ previous.title }}">{{ previous.title }}</a>
       {% endif %}
     </li>
   <li>
     {% set next = search.nextPage(url, "blog", "date=desc") %}
     {% if next %}
-      <a href="{{ next.url }}">{{ next.title }}</a>
+      <a href="{{ next.url }}" title="{{ next.title }}">{{ next.title }}</a>
     {% endif %}
     &gt;
   </li>

@@ -1,5 +1,6 @@
 ---
 title: C.9
+toc: true
 ---
 
 **C.9** は，[技術書典](https://techbookfest.org/)を中心に活動している技術同人誌サークルです．
