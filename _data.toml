@@ -20,5 +20,9 @@ title = "About"
 url = "/about/"
 
 [[nav.contents]]
+title = "C.9"
+url = "/c9/"
+
+[[nav.contents]]
 title = "Blog"
 url = "/blog/"

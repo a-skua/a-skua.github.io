@@ -182,6 +182,6 @@ export default () => (
         >技術書典マーケット</a>
       </my-book>
     </section>
-    <script type="module" src="./about.js"></script>
+    <script type="module" src="/assets/scripts/my-book.js"></script>
   </>
 );
