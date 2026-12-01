@@ -292,3 +292,10 @@ a.page-link {
   text-align: center;
   margin-top: 0.5em;
 }
+
+.accounts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12em, 1fr));
+  gap: 1em;
+  margin-top: 1em;
+}

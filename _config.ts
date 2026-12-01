@@ -18,6 +18,7 @@ const site = lume();
 // Lume 3+ ではプラグインが自動でファイルを読み込まないため明示的に追加する
 site.add([".scss"]);
 site.add("assets/scripts/my-book.ts");
+site.add("assets/scripts/my-account.ts");
 site.add([".png"]);
 
 site.use(extractDate());
