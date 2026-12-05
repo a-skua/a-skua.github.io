@@ -40,7 +40,20 @@ title: "-"
     <main class="{{ "has-toc" if toc }}">
       <h1>{{ title }}</h1>
       {% if toc %}
-        <nav class="toc" toc="page-content" aria-label="目次"></nav>
+        <details class="toc" open>
+          <summary>目次</summary>
+          <nav toc="page-content" aria-label="目次"></nav>
+        </details>
+        <script>
+          // 目次は画面が小さい時だけ閉じられる．大きい画面では常に開いておく
+          {
+            const toc = document.currentScript.previousElementSibling;
+            const wide = matchMedia("(min-width: 1081px)");
+            const open = () => { if (wide.matches) toc.open = true; };
+            wide.addEventListener("change", open);
+            open();
+          }
+        </script>
       {% endif %}
       <div id="page-content">
         {{ content | safe }}

@@ -316,15 +316,22 @@ a.page-link {
 }
 
 // 見出し一覧 (layouts/main.njk の .toc)
+// 本文を中央に置くため，左右に同じ幅の余白列をとり右の余白列に見出し一覧を置く
+// 画面が狭くなり右列が --toc-min-width を下回る場合は，本文を左へずらして見出し一覧の幅を確保する
 main.has-toc {
+  --content-width: calc(800px - 2em);
   --toc-width: 16rem;
+  --toc-min-width: 12rem;
   --toc-gap: 2rem;
-  max-width: calc(800px + var(--toc-gap) + var(--toc-width));
+  max-width: none;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--toc-width);
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, var(--content-width))
+    minmax(var(--toc-min-width), 1fr);
   grid-template-areas:
-    "title title"
-    "content toc";
+    ". title ."
+    ". content toc";
   column-gap: var(--toc-gap);
   & > h1 {
     grid-area: title;
@@ -336,6 +343,10 @@ main.has-toc {
   & > .toc {
     grid-area: toc;
     align-self: start;
+    justify-self: start;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--toc-width);
     position: sticky;
     top: 1em;
     max-height: calc(100vh - 2em);
@@ -344,10 +355,10 @@ main.has-toc {
     padding-left: 1em;
     border-left: 1px solid #ccc;
     font-size: 0.875em;
-  }
-  // 本文内にある前後記事へのリンクは，見出し一覧の列まで伸ばす
-  & .paginate {
-    margin-right: calc(-1 * (var(--toc-gap) + var(--toc-width)));
+    // 大きい画面では開閉させない
+    & > summary {
+      display: none;
+    }
   }
   // 見出しがないページでは通常の1カラムに戻す
   &:not(:has(.toc li)) {
@@ -356,22 +367,30 @@ main.has-toc {
     & > .toc {
       display: none;
     }
-    & .paginate {
-      margin-right: 0;
-    }
   }
   @media (max-width: 1080px) {
     display: block;
     max-width: 800px;
-    & .paginate {
-      margin-right: 0;
-    }
     & > .toc {
       position: static;
+      // 大きい画面向けの幅指定を外し，本文と同じ幅に広げる
+      // (justify-self: start はブロックレイアウトでも効き，幅が中身に縮むため戻す)
+      justify-self: auto;
+      width: auto;
+      max-width: none;
       max-height: none;
       border-left: none;
       border: 1px solid #ccc;
-      padding: 0.5em 1em 1em;
+      padding: 0.5em 1em;
+      &[open] {
+        padding-bottom: 1em;
+      }
+      & > summary {
+        display: list-item;
+        font-family: sans-serif;
+        color: #366;
+        cursor: pointer;
+      }
     }
   }
 }
