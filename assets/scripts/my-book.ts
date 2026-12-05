@@ -21,6 +21,8 @@ export class MyBook extends LitElement {
       }
       img {
         max-width: 25%;
+        height: auto;
+        align-self: flex-start;
       }
       div {
         flex: auto;
